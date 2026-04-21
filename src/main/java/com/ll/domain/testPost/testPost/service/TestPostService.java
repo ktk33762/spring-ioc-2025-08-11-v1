@@ -1,9 +1,16 @@
 package com.ll.domain.testPost.testPost.service;
 
 import com.ll.domain.testPost.testPost.repository.TestPostRepository;
-import lombok.RequiredArgsConstructor;
+import com.ll.framework.ioc.ApplicationContext;
+import lombok.Getter;
+import lombok.Setter;
 
-@RequiredArgsConstructor
+@Getter
+@Setter
 public class TestPostService {
-    private final TestPostRepository testPostRepository;
+    private TestPostRepository testPostRepository;
+
+    public TestPostService () {
+        testPostRepository = ApplicationContext.testPostRepository;
+    }
 }
