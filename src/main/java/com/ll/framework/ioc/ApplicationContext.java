@@ -1,6 +1,7 @@
 package com.ll.framework.ioc;
 
 import com.ll.domain.testPost.testPost.repository.TestPostRepository;
+import com.ll.domain.testPost.testPost.service.TestFacadePostService;
 import com.ll.domain.testPost.testPost.service.TestPostService;
 
 import java.util.HashMap;
@@ -12,9 +13,11 @@ public class ApplicationContext {
     public ApplicationContext() {
         TestPostRepository testPostRepository = new TestPostRepository();
         TestPostService testPostService = new TestPostService(testPostRepository);
+        TestFacadePostService testFacadePostService = new TestFacadePostService(testPostService, testPostRepository);
 
         bean.put("testPostRepository", testPostRepository);
         bean.put("testPostService", testPostService);
+        bean.put("testFacadePostService", testFacadePostService);
 
     }
 
